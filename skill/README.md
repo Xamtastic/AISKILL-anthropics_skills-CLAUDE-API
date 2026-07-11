@@ -2,7 +2,21 @@
 
 **Building LLM-Powered Applications with Claude** — Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration. Upgraded from a skill originally authored by @anthropics on GitHub.
 
-TODO: author a synopsis by hand before packaging -- never auto-extracted from source content. Recommended structure: what it does, when to reach for it, and why to trust this package (see the .aiskill spec's synopsis field). When converting a batch or cherry-picked list, every skill gets this same placeholder -- write each one's real synopsis afterward, same as capabilities/permissions.
+Guides building LLM-powered applications with the real, current Claude/Anthropic SDK --
+detecting the target project's language automatically (Python, TypeScript, Java, Go,
+Ruby, C#, PHP, or raw HTTP/cURL), then working from authoritative per-language reference
+docs rather than a model's possibly-stale training-data recollection of the API. It's
+explicit about recent API drift (extended-thinking parameter changes, web-search/fetch
+tool versioning, PHP naming conventions) and refuses to write OpenAI-compatible code into
+a file that's clearly meant for a different provider.
+
+Reach for this whenever a task involves adding, modifying, or debugging actual Claude API
+calls in a real codebase -- tool use, streaming, batches, the Files API, or migrating
+existing code to a newer Claude model.
+
+Converted from Anthropic's own skills repository under an Apache-2.0 license, verified
+against the Cup and Ring Registry -- its content is unmodified from the original author's
+instructions beyond the mechanical .aiskill packaging conversion.
 
 | | |
 |---|---|
@@ -22,11 +36,7 @@ Reference for the Claude API / Anthropic SDK — model ids, pricing, params, str
 
 ## Prerequisites
 
-Before using this skill, ensure the following are available in the AI agent's environment:
-
-- Python 3.8 or later
-- [Add any pip packages, e.g. `pip install pyyaml weasyprint`]
-- [Add any system tools, e.g. `git`, `gh` CLI]
+None -- this is a pure-instructional skill (per-language reference docs, no bundled scripts). The official SDK for whichever language is detected (e.g. `pip install anthropic`, `npm install @anthropic-ai/sdk`) is a dependency of the *code this skill helps write*, not of the skill itself.
 
 ---
 

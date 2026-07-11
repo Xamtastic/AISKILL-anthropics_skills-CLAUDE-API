@@ -4,7 +4,21 @@ uuid: 3de0b343-d64c-4f03-9865-b721b9d87ecc
 version: 1.0.0
 description: Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration. Upgraded from a skill originally authored by @anthropics on GitHub.
 synopsis: |
-  TODO: author a synopsis by hand before packaging -- never auto-extracted from source content. Recommended structure: what it does, when to reach for it, and why to trust this package (see the .aiskill spec's synopsis field). When converting a batch or cherry-picked list, every skill gets this same placeholder -- write each one's real synopsis afterward, same as capabilities/permissions.
+  Guides building LLM-powered applications with the real, current Claude/Anthropic SDK --
+  detecting the target project's language automatically (Python, TypeScript, Java, Go,
+  Ruby, C#, PHP, or raw HTTP/cURL), then working from authoritative per-language reference
+  docs rather than a model's possibly-stale training-data recollection of the API. It's
+  explicit about recent API drift (extended-thinking parameter changes, web-search/fetch
+  tool versioning, PHP naming conventions) and refuses to write OpenAI-compatible code into
+  a file that's clearly meant for a different provider.
+
+  Reach for this whenever a task involves adding, modifying, or debugging actual Claude API
+  calls in a real codebase -- tool use, streaming, batches, the Files API, or migrating
+  existing code to a newer Claude model.
+
+  Converted from Anthropic's own skills repository under an Apache-2.0 license, verified
+  against the Cup and Ring Registry -- its content is unmodified from the original author's
+  instructions beyond the mechanical .aiskill packaging conversion.
 author: Xamtastic
 authorEmail: anthony@harrisonofthenorth.com
 entry: SKILL.md
@@ -12,7 +26,21 @@ system_protocol_version: "1.0.0"
 license: Apache-2.0
 minimum_runtime: "1.0.0"
 capabilities:
-  []  # TODO: author capabilities by hand -- never auto-inferred
+  - filesystem.read
+  - filesystem.write
+permissions:
+  filesystem.read:
+    paths:
+      - "**/*"
+  filesystem.write:
+    paths:
+      - "**/*.py"
+      - "**/*.ts"
+      - "**/*.java"
+      - "**/*.go"
+      - "**/*.rb"
+      - "**/*.cs"
+      - "**/*.php"
 homepage: https://openaiskillpackage.com/
 repository: https://github.com/Xamtastic/AISKILL-anthropics_skills-CLAUDE-API
 tags: [claude, api]
